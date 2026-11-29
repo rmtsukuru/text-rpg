@@ -243,7 +243,7 @@ Skills* getClassSkills(Class class) {
 
 int getLevel(Adventurer* pc) {
     int level = 0;
-    while (level_table[level + 1] <= pc->exp) {
+    while (level_table[level + 1] <= pc->exp && level < LEVEL_MAX) {
         level++;
     }
     return level;
@@ -323,11 +323,17 @@ void levelUp(Adventurer* pc, byte currentLevel) {
 
 int getTotalExpForNextLevel(Adventurer* pc) {
     int level = getLevel(pc);
+    if (level >= 100) {
+        return -1;
+    }
     return level_table[level + 1];
 }
 
 int getRemainingExpForNextLevel(Adventurer* pc) {
     int total = getTotalExpForNextLevel(pc);
+    if (total <= 0) {
+        return total;
+    }
     return total - pc->exp;
 }
 

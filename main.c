@@ -14,8 +14,13 @@ char* locations[] = {
 
 void printStats(Adventurer* pc) {
     char* pronoun = getStringFromPronoun(pc->pronoun);
+    int remaining_exp = getRemainingExpForNextLevel(pc);
+    char next_exp[30] = "";
+    if (remaining_exp > 0) {
+        sprintf(next_exp, "(%d for next level)", remaining_exp);
+    }
     printf("%s (%s)  Level %d %s (%s)\n", pc->name, pronoun, getLevel(pc), getClassName(pc), getBackgroundData(pc->background)->name);
-    printf("HP %d/%d   EXP %d (%d for next level)\n", pc->hp, pc->max_hp, pc->exp, getRemainingExpForNextLevel(pc));
+    printf("HP %d/%d   EXP %d %s\n", pc->hp, pc->max_hp, pc->exp, next_exp);
     printf("Strength:     %2d   Dexterity: %2d   Vitality: %2d   Spirit: %2d\n", pc->attributes.str, pc->attributes.dex, pc->attributes.vit, pc->attributes.spr);
     printf("Intelligence: %2d   Awareness: %2d   Charm:    %2d   Luck:   %2d\n", pc->attributes.intel, pc->attributes.awa, pc->attributes.cha, pc->attributes.lck);
     printf("Skills: ");
