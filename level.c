@@ -6,6 +6,7 @@
 const ushort PC_HP_MAX = 500;
 const byte PC_STAT_MAX = 100;
 const byte LEVEL_MAX = 100;
+const byte SKILL_POINTS_MAX = 255;
 
 int level_table[] = {
     -10000,    // Level 0 (mostly unused)
@@ -251,19 +252,58 @@ int getLevel(Adventurer* pc) {
 
 byte calculateSkillPoints(Adventurer* pc) {
     byte increase = 0;
-    // Minimum int (and lck) bonus of 1 to prevent dividing by 0
-    byte int_bonus = pc->attributes.intel / 5 + 1;
-    byte lck_bonus = pc->attributes.lck / 5 + 1;
-    increase = (rand() % int_bonus + rand() % lck_bonus) + 1;
+    byte int_bonus = pc->attributes.intel / 10;
+    byte lck_bonus = pc->attributes.lck / 10;
+    // TODO maybe reduce stat scaling further and add a level bonus?
+    byte bonus = int_bonus + lck_bonus;
+    byte threshold = 15;
+    byte roll = (rand() % 20) + bonus;
+    if (roll >= threshold) {
+        if (roll >= 30) {
+            increase = 6;
+        } else if (roll >= 27) {
+            increase = 5;
+        } else if (roll >= 25) {
+            increase = 4;
+        } else if (roll >= 20) {
+            increase = 3;
+        } else if (roll >= 18) {
+            increase = 2;
+        } else {
+            increase = 1;
+        }
+    }
     pc->skill_points += increase;
+    // Handle overflow
+    if (pc->skill_points > SKILL_POINTS_MAX || pc->skill_points < increase) {
+        pc->skill_points = SKILL_POINTS_MAX;
+    }
     return increase;
 }
 
 int calculateHpGrowth(Adventurer* pc, StatGrowthRate* growth_rate) {
-    int increase = 0;
-    int vit_bonus = pc->attributes.vit / 10;
-    int max = *growth_rate;
-    increase = (rand() % max) + 1 + vit_bonus;
+    byte increase = 1;
+    byte vit_bonus = pc->attributes.vit / 10;
+    int class_bonus = (int) *growth_rate;
+    byte threshold = 15;
+    byte roll = (rand() % 20) + class_bonus + vit_bonus;
+    if (roll >= threshold) {
+        if (roll >= 40) {
+            increase = 8;
+        } else if (roll >= 35) {
+            increase = 7;
+        } else if (roll >= 30) {
+            increase = 6;
+        } else if (roll >= 27) {
+            increase = 5;
+        } else if (roll >= 25) {
+            increase = 4;
+        } else if (roll >= 20) {
+            increase = 3;
+        } else {
+            increase = 2;
+        }
+    }
     pc->max_hp += increase;
     pc->hp += increase;
     if (pc->max_hp > PC_HP_MAX) {
@@ -281,7 +321,17 @@ byte calculateStatGrowth(byte* stat, StatGrowthRate* growth_rate) {
         // TODO add proper switch case logic here later
         // default:
             int threshold = (int) *growth_rate;
-            int roll = rand() % (11);
+            if (*stat >= 60) {
+                int improvement = rand() % 100;
+                if (improvement < *stat) {
+                    if (*stat > 80 && improvement < 20) {
+                        threshold /= 5;
+                    } else {
+                        threshold /= 2;
+                    }
+                }
+            }
+            int roll = rand() % 11;
             if (roll < threshold) {
                 if (roll > 7) {
                     increase = 3;
@@ -302,11 +352,11 @@ byte calculateStatGrowth(byte* stat, StatGrowthRate* growth_rate) {
 
 void levelUp(Adventurer* pc, byte currentLevel) {
     int newLevel = getLevel(pc);
+    Attributes* stats = &pc->attributes;
+    ClassData* class = getClassData(pc->class);
+    AttributeGrowthRates* growth_rates = &class->stat_growth;
     while (currentLevel < newLevel) {
         // Just get stat boosts for each level for now
-        Attributes* stats = &pc->attributes;
-        ClassData* class = getClassData(pc->class);
-        AttributeGrowthRates* growth_rates = &class->stat_growth;
         calculateStatGrowth(&stats->str, &growth_rates->str);
         calculateStatGrowth(&stats->dex, &growth_rates->dex);
         calculateStatGrowth(&stats->vit, &growth_rates->vit);

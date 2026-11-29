@@ -8,7 +8,7 @@ typedef enum {
     LOW = 3,
     AVG = 5,
     HIGH = 8,
-    XHIGH = 10
+    XHIGH = 9
 } StatGrowthRate;
 
 typedef struct {
