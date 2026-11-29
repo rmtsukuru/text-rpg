@@ -78,7 +78,7 @@ const byte new_game_plus_classes = 3;
 // TODO fill in remaining class skill ranks and fix stats
 // (now that all EIGHTEEN classes have been added lol)
 ClassData class_list[] = {
-    {ROGUE, "Rogue", 10, {10, 25, 10, 8, 15, 13, 7, 13},
+    {SPY, "Spy", 10, {10, 25, 10, 8, 15, 13, 7, 13},
         {AVG, AVG, XHIGH, AVG, LOW, HIGH, HIGH, LOW, AVG},
         {2, (SkillRank[2]){{STEALTH, 60}, {FENCING, 50}}}
     },

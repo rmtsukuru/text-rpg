@@ -11,7 +11,7 @@ typedef enum {
 } Pronoun;
 
 typedef enum {
-    ROGUE,          // MARTIAL
+    SPY,            // MARTIAL
     NOMAD,
     KNIGHT,
     SCOUT,          // MYSTICAL

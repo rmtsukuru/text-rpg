@@ -3,7 +3,7 @@
 
 char* class_descriptions[] = {
     // Martial Classes
-    "A thief with a cunning mind and a cold heart.",
+    "A student of the ways of shadow and trickery, with a cunning mind, a soft step, a deft skill with the blade, and a talent for getting into and out of trouble.",
     "An agile warrior of the plains, skilled with both the bow and the blade.",
     "An honorable warrior with a proud heart and an indomitable soul. You have sworn an oath of duty and justice, but your first loyalty is to your lord and master.",
     // Mystical Classes
