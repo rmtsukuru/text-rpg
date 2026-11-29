@@ -69,6 +69,46 @@ int level_table[] = {
     3050000,
     3175000,
     3305000,   // Level 60
+    3440000,
+    3570000,
+    3710000,
+    3855000,
+    4000000,   // Level 65
+    4135000,
+    4275000,
+    4420000,
+    4560000,
+    4710000,   // Level 70
+    4855000,
+    5005000,
+    5155000,
+    5310000,
+    5460000,   // Level 75
+    5610000,
+    5760000,
+    5910000,
+    6060000,
+    6220000,   // Level 80
+    6380000,
+    6540000,
+    6710000,
+    6880000,
+    7050000,   // Level 85
+    7230000,
+    7410000,
+    7600000,
+    7800000,
+    8000000,   // Level 90
+    8250000,
+    8500000,
+    8800000,
+    9100000,
+    9500000,   // Level 95
+    10000000,
+    10600000,
+    11300000,
+    12100000,
+    13000000,  // Level 100
 };
 
 // The number of classes to remove from the end of the class list
@@ -293,9 +333,12 @@ int getRemainingExpForNextLevel(Adventurer* pc) {
 
 void printExpThresholds() {
     int length = sizeof(level_table)/sizeof(int);
+    if (length > LEVEL_MAX + 1) {
+        length = LEVEL_MAX + 1;
+    }
     for (int i = 1; i < length - 1; i++) {
         int exp = level_table[i + 1] - level_table[i];
-        printf("EXP to get from level %2d to level %2d: %7d\n", i, i + 1, exp);
+        printf("EXP to get from level %2d to level %3d: %7d\n", i, i + 1, exp);
     }
 }
 
