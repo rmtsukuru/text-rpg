@@ -10,9 +10,9 @@ Pronoun parsePronounString(char* pronoun_string);
 
 void createNewAdventurer(Party* party);
 
-void createParty(Party* party);
+void createParty(Party* party, byte demo);
 
-Player createInitialPlayer(int starting_money, int starting_location);
+Player createInitialPlayer(int starting_money, int starting_location, byte demo);
 
 void cleanupPlayerData(Player* player);
 

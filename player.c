@@ -91,8 +91,11 @@ void createNewAdventurer(Party* party) {
     party->size++;
 }
 
-void createParty(Party* party) {
+void createParty(Party* party, byte demo) {
     printf("Okay, let's get you started!\n");
+    if (demo) {
+        // TODO update this to use the demo flag properly
+    }
     createNewAdventurer(party);
 
     int add_more_pcs = 1;
@@ -107,10 +110,10 @@ void createParty(Party* party) {
     printf("\n");
 }
 
-Player createInitialPlayer(int starting_money, int starting_location) {
+Player createInitialPlayer(int starting_money, int starting_location, byte demo) {
     Adventurer* party_members = malloc(sizeof(Adventurer) * MAX_PARTY_SIZE);
     Party party = {party_members, 0};
-    createParty(&party);
+    createParty(&party, demo);
     Player player = {party, starting_money, starting_location};
     return player;
 }

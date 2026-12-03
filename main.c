@@ -52,14 +52,15 @@ void printPlayerInfo(Player* player) {
 int main(int argc, char* argv[]) {
     configureTextEncoding();
     srand(time(NULL));
-    byte cliResult = parseCliArgs(argc, argv);
+    Config config;
+    byte cliResult = parseCliArgs(argc, argv, &config);
     if (cliResult) {
         return 0;
     }
 
     int money = 300, location = 0;
 
-    Player player = createInitialPlayer(money, location);
+    Player player = createInitialPlayer(money, location, config.demo);
 
     printPlayerInfo(&player);
     cleanupPlayerData(&player);
