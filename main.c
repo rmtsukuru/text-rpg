@@ -12,6 +12,10 @@ char* locations[] = {
     "Cave"
 };
 
+void colorTest() {
+    printf("\x1b[31mtest\033[0ming\n");
+}
+
 void printStats(Adventurer* pc) {
     char* pronoun = getStringFromPronoun(pc->pronoun);
     int remaining_exp = getRemainingExpForNextLevel(pc);
@@ -39,7 +43,7 @@ void printStats(Adventurer* pc) {
 
 void printPlayerInfo(Player* player) {
     printf("Current Location: %s\n", locations[player->location]);
-    printf("Current Money: 元%d\n", player->money);
+    printf("Current Money: 元%d 羽%d\n", player->money, 0);
     printf("Party:\n");
     for (int i = 0; i < player->party.size; i++) {
         printStats(&player->party.party_members[i]);
@@ -57,6 +61,8 @@ int main(int argc, char* argv[]) {
     if (cliResult) {
         return 0;
     }
+
+    colorTest();
 
     int money = 300, location = 0;
 
